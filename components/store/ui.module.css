@@ -1,0 +1,559 @@
+/* Shared building blocks for store pages. Colour tokens live on the shell root. */
+
+.serif {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.accentText {
+  color: var(--accent);
+}
+
+.cover {
+  object-fit: cover;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Page frame ---------- */
+
+.page {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 32px 16px 112px;
+}
+
+.crumbs {
+  list-style: none;
+  margin: 0;
+  padding: 0 8px 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.crumbs li + li::before {
+  content: "/";
+  margin-right: 6px;
+  color: #a9a7a0;
+}
+
+.crumbs a {
+  color: var(--muted);
+}
+
+.crumbs [aria-current="page"] {
+  color: var(--ink);
+}
+
+.pageHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px 40px;
+  padding: 0 8px 32px;
+}
+
+/* ---------- Type ---------- */
+
+.h1Huge {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(54px, 8vw, 128px);
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+}
+
+.h1Huge sup {
+  font-size: 0.26em;
+  letter-spacing: 0;
+  vertical-align: top;
+  margin-left: 8px;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.h2Display {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(44px, 5.4vw, 88px);
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+}
+
+.lede {
+  margin: 0;
+  color: var(--muted);
+  max-width: 420px;
+  font-size: var(--fs-md);
+  line-height: var(--lh-copy);
+}
+
+/* Running text: short measure and generous leading. */
+.copy {
+  margin: 0;
+  max-width: 62ch;
+  font-size: var(--fs-md);
+  line-height: var(--lh-copy);
+  color: #33332f;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px rgba(13, 13, 13, 0.2);
+}
+
+/* ---------- Buttons ---------- */
+
+.btnDark,
+.btnAccent,
+.btnOutline,
+.pillLink,
+.roundBtn {
+  transition:
+    transform 0.15s var(--ease),
+    background-color 0.2s,
+    color 0.2s,
+    opacity 0.2s;
+}
+
+.btnDark:active,
+.btnAccent:active,
+.btnOutline:active,
+.pillLink:active,
+.roundBtn:active {
+  transform: scale(0.97);
+}
+
+.btnDark,
+.btnAccent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 8px 0 24px;
+  border: 0;
+  border-radius: 999px;
+  font-size: var(--fs-base);
+}
+
+.btnDark:hover,
+.btnAccent:hover {
+  opacity: 1;
+}
+
+.btnDark:hover .btnArrow,
+.btnAccent:hover .btnArrowDark {
+  transform: scale(1.12);
+}
+
+.btnOutline:hover,
+.pillLink:hover {
+  background: var(--ink);
+  color: #fff;
+  opacity: 1;
+}
+
+.btnDark {
+  background: var(--ink);
+  color: #fff;
+}
+
+.btnAccent {
+  background: var(--accent);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.btnDark:disabled,
+.btnAccent:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+.btnWide {
+  width: 100%;
+}
+
+.btnArrow,
+.btnArrowDark {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s var(--ease);
+}
+
+.btnArrow {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.btnArrowDark {
+  background: var(--ink);
+  color: #fff;
+}
+
+.btnOutline {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--fs-base);
+}
+
+.pillLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1px solid var(--ink);
+  font-size: var(--fs-base);
+}
+
+.roundBtn {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  border: 0;
+  background: var(--ink);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chip {
+  background: #fff;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: var(--fs-sm);
+}
+
+/* ---------- Category tabs ---------- */
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: var(--fs-sm);
+  border: 1px solid #bdbbb4;
+  background: transparent;
+  color: var(--ink);
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.tab:hover {
+  border-color: var(--ink);
+  opacity: 1;
+}
+
+.tab[aria-pressed="true"],
+.tab[aria-current="page"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+/* ---------- Tags ---------- */
+
+.tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.tag {
+  font-size: var(--fs-xs);
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #c9c7c0;
+  white-space: nowrap;
+}
+
+/* ---------- Big index rows (shop by step, brands) ---------- */
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--ink);
+}
+
+.listRow {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 18px 4px;
+  border-top: 1px solid var(--ink);
+}
+
+.listNum {
+  width: 40px;
+  flex: none;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.listName {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(28px, 3.4vw, 52px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+.circleArrow {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.listRow:hover {
+  opacity: 1;
+}
+
+.listRow:hover .circleArrow {
+  background: var(--ink);
+  color: #fff;
+}
+
+@media (max-width: 640px) {
+  .listRow {
+    gap: 12px;
+  }
+  .listNum {
+    width: 24px;
+  }
+  .listRow .tags {
+    display: none;
+  }
+}
+
+/* ---------- Quantity stepper ---------- */
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  height: 52px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.stepper button {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stepper button:hover:not(:disabled) {
+  background: var(--paper);
+}
+
+.stepper button:disabled {
+  color: #b8b6af;
+  cursor: not-allowed;
+}
+
+.stepperValue {
+  min-width: 26px;
+  text-align: center;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.stepperSm {
+  height: 40px;
+  padding: 2px;
+}
+
+.stepperSm button {
+  width: 34px;
+  height: 34px;
+}
+
+/* ---------- Empty states ---------- */
+
+.empty {
+  background: #fff;
+  border-radius: 32px;
+  padding: 56px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.emptyTitle {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(32px, 4vw, 56px);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+
+.emptyText {
+  margin: 0;
+  color: var(--muted);
+  max-width: 440px;
+  line-height: var(--lh-copy);
+}
+
+/* ---------- Scroll reveal ---------- */
+
+/* Pure CSS (scroll-driven animations), so it costs no JavaScript. Browsers
+   without support, and visitors who prefer reduced motion, see content as is. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------- Forms ---------- */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.label {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  color: var(--ink);
+  font-size: var(--fs-base);
+}
+
+.select {
+  appearance: none;
+  padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%230d0d0d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 18px center;
+}
+
+.textarea {
+  min-height: 96px;
+  padding: 14px 18px;
+  resize: vertical;
+}
+
+.input:hover,
+.select:hover,
+.textarea:hover {
+  border-color: #a9a7a0;
+}
+
+.input:user-invalid,
+.select:user-invalid {
+  border-color: #b3261e;
+}
+
+.hint {
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}

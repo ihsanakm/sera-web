@@ -1,0 +1,466 @@
+.root {
+  /* Colour: ink and paper, with lime as the one accent. Product cards add soft tints. */
+  --accent: #d4f36b;
+  --hero-tint: #dce4d8;
+  --ink: #0d0d0d;
+  --muted: #5a5a57;
+  --paper: #efeeea;
+  --line: #d6d4cd;
+
+  /* Type: Inter Tight for display, Instrument Serif italic for accents, Inter for reading. */
+  --display: var(--font-inter-tight), "Inter Tight", Inter, system-ui, sans-serif;
+  --serif: var(--font-instrument), "Instrument Serif", Georgia, serif;
+  --fs-xs: 12.5px;
+  --fs-sm: 13.5px;
+  --fs-base: 15px;
+  --fs-md: 16px;
+  --fs-lg: 18px;
+  --fs-xl: 22px;
+  --fs-2xl: 28px;
+  --lh-body: 1.6;
+  --lh-copy: 1.7;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  font-size: var(--fs-base);
+  line-height: var(--lh-body);
+  overflow-x: clip;
+}
+
+:where(.root) a {
+  color: var(--ink);
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+:where(.root) a:hover {
+  opacity: 0.72;
+}
+
+.root button,
+.root input,
+.root select,
+.root textarea {
+  font-family: inherit;
+}
+
+.root button {
+  cursor: pointer;
+}
+
+/* At least a screen tall, so the footer never starts in view and can't jump
+   when a client-rendered page (bag, wishlist, checkout) fills in. */
+.main {
+  flex: 1 0 auto;
+  min-height: 100vh;
+}
+
+.skip {
+  position: absolute;
+  left: 16px;
+  top: -80px;
+  z-index: 60;
+  background: var(--ink);
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-size: var(--fs-sm);
+}
+
+.skip:focus {
+  top: 16px;
+}
+
+/* ---------- Offers bar ---------- */
+
+.announce {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  padding: 9px 16px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+  text-align: center;
+}
+
+.announceDot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .announceWide {
+    display: none;
+  }
+}
+
+/* ---------- Header ---------- */
+
+.navWrap {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  padding: 12px 16px 0;
+}
+
+.header {
+  max-width: 1408px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 999px;
+  padding: 8px 8px 8px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  box-shadow: 0 10px 30px -18px rgba(13, 13, 13, 0.35);
+}
+
+.logo {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: var(--fs-xl);
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.logo span {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.shopBtn {
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--ink);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  transition: transform 0.15s var(--ease), background-color 0.2s;
+}
+
+.shopBtn:hover {
+  background: #262626;
+  opacity: 1;
+}
+
+.shopBtn:active {
+  transform: scale(0.97);
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.iconBtn {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid #e2e0da;
+  background: #fff;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.iconBtn:hover {
+  background: var(--paper);
+  border-color: var(--paper);
+  opacity: 1;
+}
+
+.bagBadge {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.bagBadge[data-bump="true"] {
+  animation: bump 0.45s var(--ease);
+}
+
+@keyframes bump {
+  40% {
+    transform: scale(1.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bagBadge[data-bump="true"] {
+    animation: none;
+  }
+}
+
+/* Phones and tablets: a slightly tighter row. */
+@media (max-width: 1024px) {
+  .navWrap {
+    padding: 10px 12px 0;
+  }
+  .header {
+    padding: 6px 6px 6px 18px;
+  }
+  .shopBtn {
+    padding: 0 14px;
+  }
+}
+
+/* ---------- Mobile menu ---------- */
+
+.menu {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+}
+
+.menu::backdrop {
+  background: rgba(13, 13, 13, 0.4);
+}
+
+.menuPanel {
+  height: 100%;
+  overflow-y: auto;
+  background: var(--paper);
+  border-radius: 28px;
+  padding: 10px 10px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+@starting-style {
+  .menu[open] .menuPanel {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+
+.menu[open] .menuPanel {
+  transition:
+    opacity 0.25s,
+    transform 0.3s var(--ease);
+}
+
+.menuHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0 0 14px;
+}
+
+.menuLinks {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--ink);
+  margin: 0 8px;
+}
+
+.menuLinks a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 2px;
+  border-bottom: 1px solid var(--ink);
+  font-family: var(--display);
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+.menuLinks sup {
+  font-size: var(--fs-sm);
+  letter-spacing: 0;
+  color: var(--muted);
+  margin-left: 4px;
+  font-weight: 400;
+}
+
+.menuGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 8px;
+}
+
+.menuLabel {
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+
+.menuChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.menuChips a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid #bdbbb4;
+  border-radius: 999px;
+  font-size: var(--fs-sm);
+}
+
+.menuSmall {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: var(--fs-md);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu[open] .menuPanel {
+    transition: none;
+  }
+}
+
+/* ---------- WhatsApp ---------- */
+
+.waFloat {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 30;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 30px -12px rgba(13, 13, 13, 0.5);
+  transition: transform 0.2s var(--ease);
+}
+
+.waFloat:hover {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  background: var(--ink);
+  color: #c4c3be;
+}
+
+.footerInner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 72px 24px 0;
+}
+
+.footerTop {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px 72px;
+  justify-content: space-between;
+}
+
+.footerBlurb {
+  flex: 1 1 280px;
+  margin: 0;
+  max-width: 340px;
+  font-family: var(--display);
+  font-size: var(--fs-xl);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--paper);
+}
+
+.footerCols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px 72px;
+  font-size: var(--fs-base);
+}
+
+.footerCol {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footerCol span,
+.footerCol small {
+  font-size: var(--fs-xs);
+  color: #8e8d88;
+}
+
+.footerCol a {
+  color: var(--paper);
+}
+
+.wordmark {
+  margin-top: 72px;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(120px, 27vw, 420px);
+  line-height: 0.74;
+  letter-spacing: -0.075em;
+  color: var(--paper);
+  white-space: nowrap;
+  text-align: center;
+}
+
+.footerBase {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 28px 0 32px;
+  font-size: var(--fs-xs);
+  color: #8e8d88;
+}
+
+.footerLegal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.footerLegal a {
+  color: #c4c3be;
+}

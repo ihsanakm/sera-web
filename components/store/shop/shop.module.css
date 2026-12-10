@@ -1,0 +1,75 @@
+.chips {
+  padding: 0 8px 20px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 16px 8px 28px;
+  border-top: 1px solid var(--line);
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.count {
+  margin: 0;
+  font-size: var(--fs-base);
+}
+
+.clear {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  font-size: var(--fs-sm);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.control select {
+  min-height: 44px;
+  border-radius: 999px;
+  font-size: var(--fs-sm);
+  padding-left: 18px;
+  min-width: 180px;
+}
+
+/* The pre-render placeholder is disabled but should look identical. */
+.control select:disabled {
+  color: var(--ink);
+  opacity: 1;
+}
+
+@media (max-width: 640px) {
+  .chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 -16px;
+    padding: 0 24px 20px;
+  }
+  .controls,
+  .control {
+    flex: 1 1 140px;
+  }
+  .control select {
+    min-width: 0;
+  }
+}
